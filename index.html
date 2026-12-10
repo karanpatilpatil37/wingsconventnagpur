@@ -1292,25 +1292,25 @@ footer a:hover::after{width:100%}
     <div class="video-grid">
       <div class="video-card">
         <div class="video-stage" style="position:relative;aspect-ratio:9/16;max-width:300px;margin:0 auto;background:#000;border-radius:18px;overflow:hidden">
-          <iframe src="https://www.youtube-nocookie.com/embed/j30jYRP_Tf8?rel=0&modestbranding=1&playsinline=1&enablejsapi=1" title="School video 1" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+          <iframe src="https://www.youtube-nocookie.com/embed/j30jYRP_Tf8?rel=0&modestbranding=1&playsinline=1" title="School video 1" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
         </div>
         <div class="note"><strong>Student activity</strong>Drawing, focus and fine motor fun — the joy of learning by doing.</div>
       </div>
       <div class="video-card">
         <div class="video-stage" style="position:relative;aspect-ratio:9/16;max-width:300px;margin:0 auto;background:#000;border-radius:18px;overflow:hidden">
-          <iframe src="https://www.youtube-nocookie.com/embed/TqiLr-1hy0A?rel=0&modestbranding=1&playsinline=1&enablejsapi=1" title="School video 2" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+          <iframe src="https://www.youtube-nocookie.com/embed/TqiLr-1hy0A?rel=0&modestbranding=1&playsinline=1" title="School video 2" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
         </div>
         <div class="note"><strong>Teacher guiding a child</strong>One-to-one attention — how caring teachers support every learner.</div>
       </div>
       <div class="video-card">
         <div class="video-stage" style="position:relative;aspect-ratio:9/16;max-width:300px;margin:0 auto;background:#000;border-radius:18px;overflow:hidden">
-          <iframe src="https://www.youtube-nocookie.com/embed/cdnuxHQvBYs?rel=0&modestbranding=1&playsinline=1&enablejsapi=1" title="School video 3" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+          <iframe src="https://www.youtube-nocookie.com/embed/cdnuxHQvBYs?rel=0&modestbranding=1&playsinline=1" title="School video 3" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
         </div>
         <div class="note"><strong>Play & movement</strong>Active play builds confidence, coordination and friendship.</div>
       </div>
       <div class="video-card">
         <div class="video-stage" style="position:relative;aspect-ratio:9/16;max-width:300px;margin:0 auto;background:#000;border-radius:18px;overflow:hidden">
-          <iframe src="https://www.youtube-nocookie.com/embed/pKn8yk4zQ1U?rel=0&modestbranding=1&playsinline=1&enablejsapi=1" title="School video 4" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+          <iframe src="https://www.youtube-nocookie.com/embed/pKn8yk4zQ1U?rel=0&modestbranding=1&playsinline=1" title="School video 4" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
         </div>
         <div class="note"><strong>Stories & language</strong>Reading moments that grow vocabulary and love for books.</div>
       </div>
@@ -2106,6 +2106,7 @@ footer a:hover::after{width:100%}
   // Videos: if YouTube refuses to play a clip (error 153 / embed blocked), show a clean note
   // instead of YouTube's error screen. Uses the official IFrame API (no youtube.com page opens).
   (function () {
+    if (location.protocol === 'file:') return; // YouTube API needs http(s); skip on local file
     const frames = Array.from(document.querySelectorAll('#videos .video-stage iframe'));
     if (!frames.length) return;
     function showFallback(stage) {
